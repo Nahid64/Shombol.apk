@@ -1,601 +1,875 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শম্বল (Shombol) - বিজনেস ম্যানেজমেন্ট অ্যাপ ডাউনলোড</title>
-  <meta name="description" content="আপনার ব্যবসার হিসাব, অর্ডার, ইনভয়েস, কুরিয়ার এবং স্টক ম্যানেজমেন্টের জন্য সহজ ও স্মার্ট অ্যান্ড্রয়েড অ্যাপ - শম্বল।" />
+  <title>শম্বল (Shombol) - স্মার্ট বিজনেস ম্যানেজমেন্ট অ্যাপ ডাউনলোড</title>
+  <meta name="description" content="আপনার ব্যবসার হিসাব, অর্ডার, ইনভয়েস, লেজার, স্টক অ্যালার্ট এবং কুরিয়ার ট্র্যাকিংয়ের জন্য সহজ ও স্মার্ট অ্যান্ড্রয়েড অ্যাপ - শম্বল।" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Hind Siliguri (Bengali) & Inter (Wordmark/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bengali: ['"Hind Siliguri"', 'sans-serif'],
+            inter: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: '#0a4d96',
+            'brand-dark': '#0b315b',
+            tealAccent: '#0d9488',
+          },
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --royal: #0a4d96;
-      --navy: #0b315b;
-      --indigo: #4f46e5;
-      --emerald: #10b981;
-      --cyan: #06b6d4;
-      --amber: #f59e0b;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     html {
       scroll-behavior: smooth;
     }
 
-    body {
-      font-family: 'Hind Siliguri', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
+    /* Soft ambient mesh background */
+    .ambient-bg {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 15% 12%, rgba(10, 77, 150, 0.12) 0px, transparent 48%),
+        radial-gradient(at 85% 8%, rgba(13, 148, 136, 0.12) 0px, transparent 46%),
+        radial-gradient(at 50% 60%, rgba(10, 77, 150, 0.06) 0px, transparent 55%);
     }
 
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Sticky Navbar */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-    }
-
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .version-pill {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--royal);
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    .nav-cta {
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--royal), var(--indigo));
-      color: #ffffff;
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(10, 77, 150, 0.25);
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      transform: translateY(-1px);
-      opacity: 0.96;
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      padding: 64px 0 56px;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(10, 77, 150, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.14), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.12), transparent 50%),
-        #f8fafc;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(90deg, rgba(10, 77, 150, 0.1), rgba(16, 185, 129, 0.12));
-      color: var(--navy);
-      border: 1px solid rgba(10, 77, 150, 0.2);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      line-height: 1.2;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 55%, var(--indigo) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--muted);
-      margin-bottom: 26px;
-      max-width: 540px;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .download-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, var(--royal) 0%, var(--indigo) 100%);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 15px 28px;
-      border-radius: 14px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      box-shadow: 0 12px 26px rgba(10, 77, 150, 0.3);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .download-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(79, 70, 229, 0.35);
-    }
-
-    .secondary-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--navy);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 14px 20px;
-      border-radius: 14px;
-      font-weight: 600;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .secondary-btn:hover {
-      border-color: var(--royal);
-      background: #f1f5f9;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .meta-chip {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    /* 3D Showcase Card */
-    .showcase-3d {
+    /* 3D Perspective Stage */
+    .stage-3d {
       perspective: 1400px;
     }
 
-    .phone-3d-card {
-      background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #dbeafe;
-      border-radius: 28px;
-      padding: 20px;
-      box-shadow: 0 28px 60px rgba(11, 49, 91, 0.16);
-      transform: rotateY(-7deg) rotateX(3deg);
-      transition: transform 0.35s ease;
-    }
-
-    .phone-3d-card:hover {
-      transform: rotateY(0deg) rotateX(0deg);
-    }
-
-    .phone-3d-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 18px;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
-    }
-
-    .showcase-caption {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    /* Sections */
-    section {
-      padding: 64px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 40px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    /* Segment Showcases (Non-duplicated, 2-column like Courier section) */
-    .segment-list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .segment-card {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 28px;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
-    }
-
-    .segment-tag {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .tag-blue { background: #dbeafe; color: #1d4ed8; }
-    .tag-emerald { background: #d1fae5; color: #047857; }
-    .tag-amber { background: #fef3c7; color: #b45309; }
-    .tag-indigo { background: #e0e7ff; color: #4338ca; }
-
-    .segment-card h3 {
-      font-size: 1.45rem;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-
-    .segment-card p {
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .segment-points {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .segment-media {
-      background: linear-gradient(145deg, #f1f5f9, #e0f2fe);
-      border-radius: 18px;
-      padding: 14px;
-      border: 1px solid #cbd5e1;
-      transform: perspective(1000px) rotateY(-4deg);
-      transition: transform 0.3s ease;
-    }
-
-    .segment-card:hover .segment-media {
-      transform: perspective(1000px) rotateY(0deg);
-    }
-
-    .segment-media img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
-    }
-
-    /* Install Guide */
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(135deg, var(--royal), var(--indigo));
-      margin-bottom: 12px;
-    }
-
-    .step-card h3 {
-      font-size: 1.08rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    .note-box {
-      margin-top: 24px;
-      padding: 16px 20px;
-      background: linear-gradient(90deg, #eff6ff, #ecfdf5);
-      border-left: 4px solid var(--royal);
-      border-radius: 12px;
-      color: var(--navy);
-      font-size: 0.95rem;
-    }
-
-    /* Footer */
-    footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .segment-card {
-        grid-template-columns: 1fr;
+    /* Phone 3D Transforms on Desktop */
+    @media (min-width: 1024px) {
+      .phone-left {
+        transform: rotateY(22deg) rotateX(6deg) translateY(18px) scale(0.92);
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+      }
+      .phone-left:hover {
+        transform: rotateY(8deg) rotateX(2deg) translateY(-6px) scale(0.96);
+        z-index: 30;
       }
 
-      .phone-3d-card,
-      .segment-media {
-        transform: none;
+      .phone-center {
+        transform: translateZ(36px) translateY(-10px);
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+      }
+      .phone-center:hover {
+        transform: translateZ(50px) translateY(-20px) scale(1.02);
+      }
+      .phone-right {
+        transform: rotateY(-22deg) rotateX(6deg) translateY(18px) scale(0.92);
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+      }
+      .phone-right:hover {
+        transform: rotateY(-8deg) rotateX(2deg) translateY(-6px) scale(0.96);
+        z-index: 30;
+      }
+      .phone-spotlight {
+        transform: rotateY(-18deg) rotateX(8deg) rotateZ(-1.5deg);
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .phone-spotlight:hover {
+        transform: rotateY(-6deg) rotateX(2deg) rotateZ(0deg) translateY(-8px);
       }
     }
+    .phone-frame {
+      box-shadow:
+        0 30px 60px -15px rgba(11, 49, 91, 0.28),
+        0 12px 24px -10px rgba(10, 77, 150, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
 
-    @media (max-width: 560px) {
-      .version-pill {
-        display: none;
-      }
-
-      .download-btn {
-        width: 100%;
-      }
+    /* Hide scrollbar inside mockups */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body>
+<body class="font-bengali ambient-bg text-[#0b315b] antialiased selection:bg-[#0a4d96]/15 selection:text-[#0b315b] overflow-x-hidden">
 
-  <!-- Navbar -->
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="brand-link" aria-label="শম্বল হোম">
-        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M68 18H84V34L66 52C75 58 78 72 70 81C62 90 45 90 22 86L46 62H36C25 62 18 53 20 42C22 30 35 22 52 24L68 18Z" stroke="#0a4d96" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M56 26L82 20L76 46" stroke="#0a4d96" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 1. Sticky Navbar -->
+  <nav class="sticky top-0 z-50 backdrop-blur-lg bg-white/85 border-b border-slate-200/75">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Left: SHOMBOL Inline SVG Logo -->
+      <a href="#" class="inline-flex items-center focus:outline-none group" aria-label="SHOMBOL Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 70" class="h-9 sm:h-10 w-auto transition-transform duration-200 group-hover:scale-[1.02]" role="img" aria-label="SHOMBOL Logo">
+          <g fill="none" stroke="#0a4d96" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M40 12 H29 C19 12 13 18 13 26 C13 33 18 38 26 38" />
+            <path d="M32 20 H27 C23 20 20.5 23 20.5 26 C20.5 29 23 32 27 32 H31" />
+            <path d="M14 50 L50 14" />
+            <path d="M14 50 H36 C48 50 56 42 56 32 C56 24 50 19 42 19" />
+            <path d="M30 42 H37 C43 42 47 38 47 33 C47 28 43 26 38 26 H35" />
+          </g>
+          <polygon points="54,10 41,12 52,23" fill="#0a4d96" />
+          <text x="68" y="45" fill="#0b315b" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="2">
+            SHOMBOL
+          </text>
         </svg>
-        <span style="font-weight:800;font-size:1.25rem;color:#0b315b;letter-spacing:0.5px;">SHOMBOL</span>
       </a>
 
-      <div class="nav-actions">
-        <span class="version-pill">v1.0.0 • Android</span>
-        <a href="https://github.com/Nahid64/Shombol-Apps/releases/download/V1.0.0/shombol.apk" download="shombol.apk" class="nav-cta">
-          ডাউনলোড করুন
+      <!-- Right: Version Badge + Compact Download Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-[#0d9488] border border-teal-200/80">
+          <span class="w-2 h-2 rounded-full bg-[#0d9488] animate-pulse"></span>
+          v1.0.0
+        </span>
+        <a
+          href="https://github.com/Nahid64/Shombol-Apps/releases/download/V1.0.0/shombol.apk"
+          download="shombol.apk"
+          class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#0a4d96] to-[#0d9488] shadow-[0_6px_16px_rgba(10,77,150,0.25)] hover:shadow-[0_8px_22px_rgba(13,148,136,0.35)] hover:-translate-y-0.5 transition-all duration-200"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>ডাউনলোড করুন</span>
         </a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section (Single 3D Dashboard Showcase) -->
-  <header class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="badge">✨ অফিসিয়াল রিলিজ • শম্বল (Shombol)</div>
-        <h1>ব্যবসার সব হিসাব এখন আরও স্মার্ট ও সহজ</h1>
-        <p>
-          অর্ডার, ইনভয়েস, স্টক অ্যালার্ট, লেজার এবং কুরিয়ার ম্যানেজমেন্ট—সবকিছু একসাথে। আপনার ব্যবসার জন্য তৈরি আধুনিক অ্যান্ড্রয়েড অ্যাপ।
+  <!-- 2. Hero Section + 3D Triple-Phone Showcase -->
+  <header class="pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <!-- Centered Hero Copy -->
+      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-slate-200/80 shadow-sm text-xs sm:text-sm font-semibold text-[#0a4d96] mb-5">
+          <span>অ্যান্ড্রয়েড বিজনেস ম্যানেজমেন্ট অ্যাপ</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.18] mb-5 bg-gradient-to-r from-[#0b315b] via-[#0a4d96] to-[#0d9488] bg-clip-text text-transparent">
+          ব্যবসার সব হিসাব এখন<br class="hidden sm:block" /> আরও স্মার্ট ও সহজ
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed font-medium mb-8">
+          অর্ডার, ইনভয়েস, স্টক অ্যালার্ট, লেজার এবং কুরিয়ার ট্র্যাকিং—আপনার পুরো ব্যবসা পরিচালনা করুন একটি দ্রুত ও নিরাপদ অ্যান্ড্রয়েড অ্যাপে।
         </p>
 
-        <div class="cta-group">
-          <a href="https://github.com/Nahid64/Shombol-Apps/releases/download/V1.0.0/shombol.apk" download="shombol.apk" class="download-btn">
-            ⬇ ডাউনলোড করুন (APK v1.0.0)
+        <!-- Primary Download CTA -->
+        <div class="flex flex-col items-center gap-3.5">
+          <a
+            href="https://github.com/Nahid64/Shombol-Apps/releases/download/V1.0.0/shombol.apk"
+            download="shombol.apk"
+            class="group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl text-lg font-bold text-white bg-gradient-to-r from-[#0a4d96] via-[#0b6ea8] to-[#0d9488] shadow-[0_14px_32px_rgba(10,77,150,0.28)] hover:shadow-[0_18px_40px_rgba(13,148,136,0.38)] hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+            </svg>
+            <span>ডাউনলোড করুন (Android APK v1.0.0)</span>
           </a>
-          <a href="#segments" class="secondary-btn">
-            স্ক্রিন ও ফিচার দেখুন
-          </a>
-        </div>
 
-        <div class="meta-row">
-          <span class="meta-chip">ফাইল: <strong>shombol.apk</strong></span>
-          <span class="meta-chip">প্ল্যাটফর্ম: <strong>Android</strong></span>
-          <span class="meta-chip">সাইনড অফিসিয়াল বিল্ড</span>
+          <p class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>ফাইল: shombol.apk • সাইন্ড অফিসিয়াল রিলিজ</span>
+          </p>
         </div>
       </div>
+      <!-- Single Featured 3D Dashboard Showcase -->
+      <div class="stage-3d flex justify-center pt-2">
+        <div class="phone-spotlight phone-frame w-full max-w-[330px] rounded-[2.6rem] bg-slate-900 p-3 border-[3px] border-slate-700 z-20">
+          <div class="font-inter rounded-[2rem] bg-[#f4f7fb] text-slate-900 overflow-hidden flex flex-col h-[590px]">
+            <!-- Notch Bar -->
+            <div class="bg-[#0a4d96] pt-2 px-4 flex justify-center">
+              <div class="w-16 h-1.5 rounded-full bg-white/25"></div>
+            </div>
+            <!-- App Header -->
+            <div class="bg-[#0a4d96] px-4 pt-2 pb-3 text-white flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-white flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" stroke="#0a4d96" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 7H14C9 7 7 11 7 15C7 19 10 21 15 21"/>
+                    <path d="M8 29L28 9"/>
+                    <path d="M8 29H21C27 29 29 24 29 19"/>
+                    <polygon points="30,7 22,8 28,15" fill="#0a4d96" stroke="none"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-bold tracking-tight">Tonus butterfly tread</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#0b315b] text-[9px] font-bold">TRIAL</span>
+                <span class="px-1.5 py-0.5 rounded border border-white/40 text-[9px] font-medium">বাংলা</span>
+              </div>
+            </div>
 
-      <div class="showcase-3d">
-        <div class="phone-3d-card">
-          <img src="image_generation_content/12268637986261117256" alt="শম্বল অ্যাপের হোম ড্যাশবোর্ড ও কুরিয়ার সেটিংস থ্রিডি ভিউ" />
-          <div class="showcase-caption">
-            <span>📱 হোম ড্যাশবোর্ড ও কুরিয়ার ভিউ</span>
-            <span>3D Preview</span>
+            <!-- Home Body -->
+            <div class="p-3.5 flex-1 overflow-y-auto no-scrollbar space-y-3">
+              <!-- Brand Welcome Banner -->
+              <div class="rounded-2xl bg-[#fbf8ee] border border-amber-100/80 px-3.5 py-3 flex items-center justify-between shadow-sm">
+                <div>
+                  <p class="text-[11px] font-bold text-[#0b315b]">Tonus butterfly tread</p>
+                  <p class="text-[9px] text-slate-500">SHOMBOL Business Hub</p>
+                </div>
+                <svg viewBox="0 0 36 36" class="w-9 h-9" fill="none" stroke="#0a4d96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 7H14C9 7 7 11 7 15C7 19 10 21 15 21"/>
+                  <path d="M8 29L28 9"/>
+                  <path d="M8 29H21C27 29 29 24 29 19"/>
+                  <polygon points="30,7 22,8 28,15" fill="#0a4d96" stroke="none"/>
+                </svg>
+              </div>
+
+              <!-- 6 Stat Cards -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-white rounded-xl p-2 border border-slate-100 shadow-sm">
+                  <div class="text-sm">🧾</div>
+                  <div class="text-sm font-bold text-[#0b315b]">0</div>
+                  <div class="text-[8.5px] text-slate-500">Confirmed</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-100 shadow-sm">
+                  <div class="text-sm">⏳</div>
+                  <div class="text-sm font-bold text-[#0b315b]">0</div>
+                  <div class="text-[8.5px] text-slate-500">Pending</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-100 shadow-sm">
+                  <div class="text-sm">📦</div>
+                  <div class="text-sm font-bold text-[#0b315b]">0</div>
+                  <div class="text-[8.5px] text-slate-500">All products</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-100 shadow-sm">
+                  <div class="text-sm">⚠️</div>
+                  <div class="text-sm font-bold text-[#0b315b]">0</div>
+                  <div class="text-[8.5px] text-slate-500">Low stock</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-100 shadow-sm">
+                  <div class="text-sm">🚚</div>
+                  <div class="text-sm font-bold text-[#0b315b]">0</div>
+                  <div class="text-[8.5px] text-slate-500">Courier wait</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-100 shadow-sm">
+                  <div class="text-sm">📮</div>
+                  <div class="text-sm font-bold text-[#0b315b]">0</div>
+                  <div class="text-[8.5px] text-slate-500">Parcels</div>
+                </div>
+              </div>
+
+              <!-- Revenue & Profit Row -->
+              <div class="grid grid-cols-2 gap-2">
+                <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                  <p class="text-[8.5px] text-slate-500">Today • Revenue</p>
+                  <p class="text-base font-bold text-emerald-600">৳0</p>
+                </div>
+                <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                  <p class="text-[8.5px] text-slate-500">This month • Net profit</p>
+                  <p class="text-base font-bold text-emerald-600">৳0</p>
+                </div>
+              </div>
+
+              <!-- Quick Access Buttons -->
+              <div>
+                <p class="text-[10px] font-bold text-[#0b315b] mb-2">Quick access</p>
+                <div class="flex flex-wrap gap-1.5 text-[9.5px] font-semibold">
+                  <span class="px-2.5 py-1.5 rounded-lg bg-[#0a4d96] text-white shadow-sm">🧾 New invoice</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#0a4d96] border border-blue-100">+ Add product</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#0a4d96] border border-blue-100">📥 Stock in</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#0a4d96] border border-blue-100">📊 Reports</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#0a4d96] border border-blue-100">📜 Stock log</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#0a4d96] border border-blue-100">💸 Costs</span>
+                </div>
+              </div>
+
+              <!-- Recent Invoices -->
+              <div class="bg-white rounded-xl p-3 border border-slate-100 text-center">
+                <p class="text-[10px] font-bold text-[#0b315b] text-left mb-1">Recent invoices</p>
+                <p class="text-[9.5px] text-slate-400 py-2">No invoices here.</p>
+              </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-6 text-center text-[8px] font-medium text-slate-500">
+              <div class="text-[#0a4d96] font-bold border-t-2 border-[#0a4d96] -mt-2 pt-1.5"><div class="text-xs">🏠</div>Home</div>
+              <div><div class="text-xs">📦</div>Stock</div>
+              <div><div class="text-xs">📒</div>Ledger</div>
+              <div><div class="text-xs">🧾</div>Invoice</div>
+              <div><div class="text-xs">👥</div>Users</div>
+              <div><div class="text-xs">⚙️</div>Settings</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Segment-by-Segment Showcase (No Duplicates) -->
-  <section id="segments">
-    <div class="container">
-      <div class="section-header">
-        <h2>ক্যাটাগরি অনুযায়ী অ্যাপের মূল সেগমেন্ট</h2>
-        <p>প্রতিটি কাজের জন্য আলাদা ও গোছানো স্ক্রিন—যাতে প্রতিদিনের হিসাব ও ডেলিভারি থাকে হাতের মুঠোয়।</p>
-      </div>
+  <main>
+    <!-- 3. Segment 1: Ledger & Accounts (2-column showcase) -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 bg-white/70 border-y border-slate-200/70 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#0a4d96] border border-blue-100">
+            📒 হিসাব ও লেজার
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0b315b] leading-snug">
+            আয়-ব্যয়, লাভ ও ক্যাশ ব্যালেন্সের নিখুঁত হিসাব
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            দৈনিক, সাপ্তাহিক বা মাসিক ভিত্তিতে <strong>Sales / income, Net profit, Cash balance, Business cost, Stock capital</strong> এবং <strong>Customer dues</strong> এক নজরে দেখুন।
+          </p>
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-2">
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Summary</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Costs</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Reports</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Customer dues</span>
+          </div>
+        </div>
 
-      <div class="segment-list">
-        <!-- Segment 1: Ledger & Summary -->
-        <article class="segment-card">
+        <div class="lg:col-span-6 flex justify-center stage-3d">
+          <div class="phone-spotlight phone-frame w-full max-w-[310px] rounded-[2.4rem] bg-slate-900 p-2.5 border-[3px] border-slate-700/80">
+            <div class="font-inter rounded-[1.85rem] bg-[#f4f7fb] text-slate-900 overflow-hidden flex flex-col h-[540px]">
+              <div class="bg-[#0a4d96] px-3.5 pt-3 pb-2.5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-md bg-white flex items-center justify-center">
+                    <span class="text-[#0a4d96] font-extrabold text-xs">S</span>
+                  </div>
+                  <span class="text-[11px] font-bold tracking-tight truncate max-w-[120px]">Tonus butterfly tread</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#0b315b] text-[9px] font-bold">TRIAL</span>
+              </div>
+
+              <div class="p-3 flex-1 overflow-y-auto no-scrollbar space-y-2.5 text-[10px]">
+                <div class="grid grid-cols-3 bg-white p-1 rounded-xl border border-slate-200/80 text-center font-semibold">
+                  <div class="bg-[#0a4d96] text-white py-1 rounded-lg">Summary</div>
+                  <div class="text-slate-500 py-1">Costs</div>
+                  <div class="text-slate-500 py-1">Reports</div>
+                </div>
+
+                <div class="flex items-center gap-1.5 text-[9px] font-semibold overflow-x-auto no-scrollbar">
+                  <span class="px-2.5 py-1 rounded-full bg-[#0a4d96] text-white shrink-0">Today</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0">7 days</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0">30 days</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0">All time</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                    <p class="text-[8.5px] text-slate-500">Sales / income</p>
+                    <p class="text-sm font-bold text-emerald-600">৳0</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                    <p class="text-[8.5px] text-slate-500">Expenses / stock-in</p>
+                    <p class="text-sm font-bold text-rose-600">৳0</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                    <p class="text-[8.5px] text-slate-500">Net profit</p>
+                    <p class="text-sm font-bold text-emerald-600">৳0</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                    <p class="text-[8.5px] text-slate-500">Cash balance</p>
+                    <p class="text-sm font-bold text-slate-800">৳0</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                    <p class="text-[8.5px] text-slate-500">Business cost</p>
+                    <p class="text-sm font-bold text-slate-800">৳0</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                    <p class="text-[8.5px] text-slate-500">Stock capital</p>
+                    <p class="text-sm font-bold text-slate-800">৳0</p>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
+                  <p class="text-[8.5px] text-slate-500">Customer dues</p>
+                  <p class="text-sm font-bold text-slate-800">৳0</p>
+                </div>
+
+                <div class="flex items-center gap-2 pt-0.5">
+                  <span class="px-3 py-1.5 rounded-lg bg-[#0a4d96] text-white text-[9.5px] font-bold">+ Add income</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-[9.5px] font-bold">− Add cost</span>
+                </div>
+              </div>
+
+              <div class="bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-6 text-center text-[8px] font-medium text-slate-500">
+                <div><div class="text-xs">🏠</div>Home</div>
+                <div><div class="text-xs">📦</div>Stock</div>
+                <div class="text-[#0a4d96] font-bold border-t-2 border-[#0a4d96] -mt-1.5 pt-1"><div class="text-xs">📒</div>Ledger</div>
+                <div><div class="text-xs">🧾</div>Invoice</div>
+                <div><div class="text-xs">👥</div>Users</div>
+                <div><div class="text-xs">⚙️</div>Settings</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Segment 2: Orders & Invoices (2-column showcase) -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 flex justify-center stage-3d order-2 lg:order-1">
+          <div class="phone-spotlight phone-frame w-full max-w-[310px] rounded-[2.4rem] bg-slate-900 p-2.5 border-[3px] border-slate-700/80">
+            <div class="font-inter rounded-[1.85rem] bg-[#f4f7fb] text-slate-900 overflow-hidden flex flex-col h-[540px]">
+              <div class="bg-[#0a4d96] px-3.5 pt-3 pb-2.5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-md bg-white flex items-center justify-center">
+                    <span class="text-[#0a4d96] font-extrabold text-xs">S</span>
+                  </div>
+                  <span class="text-[11px] font-bold tracking-tight truncate max-w-[120px]">Tonus butterfly tread</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#0b315b] text-[9px] font-bold">TRIAL</span>
+              </div>
+
+              <div class="p-3 flex-1 overflow-y-auto no-scrollbar space-y-2.5 text-[10px]">
+                <div class="grid grid-cols-3 bg-white p-1 rounded-xl border border-slate-200/80 text-center font-semibold">
+                  <div class="bg-[#0a4d96] text-white py-1 rounded-lg">New</div>
+                  <div class="text-slate-500 py-1">Invoices</div>
+                  <div class="text-slate-500 py-1">Parcels</div>
+                </div>
+
+                <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm space-y-2">
+                  <div class="flex flex-wrap gap-1.5 text-[8.5px] font-semibold">
+                    <span class="px-2 py-1 rounded-lg bg-blue-50 text-[#0a4d96]">👥 Customer</span>
+                    <span class="px-2 py-1 rounded-lg bg-blue-50 text-[#0a4d96]">📋 Paste &amp; fill</span>
+                    <span class="px-2 py-1 rounded-lg bg-blue-50 text-[#0a4d96]">🔍 History check</span>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div>
+                      <label class="text-[8.5px] text-slate-500 font-medium">Name</label>
+                      <div class="h-6 rounded-lg border border-slate-200 bg-slate-50/70"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <div>
+                        <label class="text-[8.5px] text-slate-500 font-medium">Phone</label>
+                        <div class="h-6 rounded-lg border border-slate-200 bg-slate-50/70"></div>
+                      </div>
+                      <div>
+                        <label class="text-[8.5px] text-slate-500 font-medium">Alt phone</label>
+                        <div class="h-6 rounded-lg border border-slate-200 bg-slate-50/70"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="text-[8.5px] text-slate-500 font-medium">District</label>
+                      <div class="h-6 rounded-lg border border-slate-200 bg-slate-50/70 flex items-center justify-between px-2 text-slate-400">
+                        <span>—</span><span>▾</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="text-[8.5px] text-slate-500 font-medium">Address details</label>
+                      <div class="h-11 rounded-lg border border-slate-200 bg-slate-50/70"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm space-y-2">
+                  <div class="w-full py-2 rounded-lg bg-[#0a4d96] text-white text-center text-[10px] font-bold shadow-sm">
+                    + Add products
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5 text-[8.5px] text-slate-500">
+                    <div>
+                      <span>Discount (−)</span>
+                      <div class="h-5 rounded border border-slate-200 bg-slate-50/70 mt-0.5"></div>
+                    </div>
+                    <div>
+                      <span>Delivery charge (+)</span>
+                      <div class="h-5 rounded border border-slate-200 bg-slate-50/70 mt-0.5"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-6 text-center text-[8px] font-medium text-slate-500">
+                <div><div class="text-xs">🏠</div>Home</div>
+                <div><div class="text-xs">📦</div>Stock</div>
+                <div><div class="text-xs">📒</div>Ledger</div>
+                <div class="text-[#0a4d96] font-bold border-t-2 border-[#0a4d96] -mt-1.5 pt-1"><div class="text-xs">🧾</div>Invoice</div>
+                <div><div class="text-xs">👥</div>Users</div>
+                <div><div class="text-xs">⚙️</div>Settings</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5 text-center lg:text-left order-1 lg:order-2">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+            🧾 অর্ডার ও ইনভয়েস
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0b315b] leading-snug">
+            পেস্ট অ্যান্ড ফিল সুবিধায় দ্রুত ইনভয়েস তৈরি
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            কাস্টমারের ঠিকানা কপি করে <strong>Paste &amp; fill</strong> চাপুন, <strong>History check</strong> দিয়ে পুরোনো অর্ডার যাচাই করুন এবং ডিসকাউন্ট ও ডেলিভারি চার্জসহ মুহূর্তেই ইনভয়েস প্রস্তুত করুন।
+          </p>
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-2">
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Paste &amp; fill</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">History check</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Invoices</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Parcels</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Segment 3: Courier Settings Spotlight (2-column split) -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 bg-white/70 border-y border-slate-200/70 overflow-hidden">
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <!-- Card 1 -->
+          <div class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-[0_6px_20px_rgba(11,49,91,0.04)] hover:shadow-[0_14px_30px_rgba(10,77,150,0.12)] hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0a4d96] to-indigo-600 text-white flex items-center justify-center text-2xl shadow-md mb-5 group-hover:scale-105 transition-transform">
+              🧾
+            </div>
+            <h3 class="text-xl font-bold text-[#0b315b] mb-2">অর্ডার ও ইনভয়েস</h3>
+            <p class="text-slate-600 text-[0.95rem] leading-relaxed">
+              কাস্টমারের তথ্য পেস্ট করেই দ্রুত অর্ডার এন্ট্রি এবং প্রফেশনাল ইনভয়েস তৈরি করুন।
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-[0_6px_20px_rgba(11,49,91,0.04)] hover:shadow-[0_14px_30px_rgba(13,148,136,0.12)] hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0d9488] to-emerald-500 text-white flex items-center justify-center text-2xl shadow-md mb-5 group-hover:scale-105 transition-transform">
+              📦
+            </div>
+            <h3 class="text-xl font-bold text-[#0b315b] mb-2">স্মার্ট স্টক অ্যালার্ট</h3>
+            <p class="text-slate-600 text-[0.95rem] leading-relaxed">
+              যেকোনো পণ্যের স্টক কমে গেলে সাথে সাথে অ্যালার্ট ও স্টক রিপোর্ট দেখে নিন।
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-[0_6px_20px_rgba(11,49,91,0.04)] hover:shadow-[0_14px_30px_rgba(245,158,11,0.14)] hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-2xl shadow-md mb-5 group-hover:scale-105 transition-transform">
+              🚚
+            </div>
+            <h3 class="text-xl font-bold text-[#0b315b] mb-2">কুরিয়ার ইন্টিগ্রেশন</h3>
+            <p class="text-slate-600 text-[0.95rem] leading-relaxed">
+              Steadfast, Pathao, Carrybee, RedX সহ সব কুরিয়ারের সেটআপ ও ট্র্যাকিং এক জায়গায়।
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-[0_6px_20px_rgba(11,49,91,0.04)] hover:shadow-[0_14px_30px_rgba(124,58,237,0.14)] hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-purple-500 text-white flex items-center justify-center text-2xl shadow-md mb-5 group-hover:scale-105 transition-transform">
+              🔐
+            </div>
+            <h3 class="text-xl font-bold text-[#0b315b] mb-2">নিরাপদ লগইন ও লেজার</h3>
+            <p class="text-slate-600 text-[0.95rem] leading-relaxed">
+              আয়-ব্যয়, লাভ-ক্ষতি ও কাস্টমার বাকি হিসাব সুরক্ষিত রাখুন নিরাপদ লগইন সুবিধায়।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Courier & Smart Settings Spotlight (2-column split) -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Explanation -->
+        <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-[#0d9488] border border-teal-200/80">
+            🚚 বিল্ট-ইন কুরিয়ার সাপোর্ট
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0b315b] leading-snug">
+            আপনার পছন্দের সব কুরিয়ার এখন এক সেটিংসেই
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            <strong>Steadfast, Pathao, Carrybee, RedX</strong> এবং অন্যান্য কুরিয়ার সার্ভিসের মার্চেন্ট তথ্য সহজেই যুক্ত করুন। আপনার সকল API তথ্য সম্পূর্ণ নিরাপদে শুধুমাত্র আপনার ফোনেই সংরক্ষিত থাকে।
+          </p>
+
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-2">
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Steadfast</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Pathao</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Carrybee</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">RedX</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Other courier</span>
+          </div>
+        </div>
+
+        <!-- Right Column: 3D-Tilted Courier Settings Phone -->
+        <div class="lg:col-span-6 flex justify-center stage-3d">
+          <div class="phone-spotlight phone-frame w-full max-w-[310px] rounded-[2.4rem] bg-slate-900 p-2.5 border-[3px] border-slate-700/80">
+            <div class="font-inter rounded-[1.85rem] bg-[#f4f7fb] text-slate-900 overflow-hidden flex flex-col h-[540px]">
+              <!-- Header -->
+              <div class="bg-[#0a4d96] px-3.5 pt-3 pb-2.5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-md bg-white flex items-center justify-center">
+                    <span class="text-[#0a4d96] font-extrabold text-xs">S</span>
+                  </div>
+                  <span class="text-[11px] font-bold tracking-tight">Tonus butterfly tread</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#0b315b] text-[9px] font-bold">TRIAL</span>
+              </div>
+
+              <!-- Body -->
+              <div class="p-3.5 flex-1 overflow-y-auto no-scrollbar space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-bold text-[#0b315b]">🚚 Courier settings</p>
+                  <span class="w-6 h-6 rounded-full bg-blue-50 text-[#0a4d96] flex items-center justify-center text-xs font-bold">‹</span>
+                </div>
+                <p class="text-[9.5px] text-slate-500 leading-relaxed">
+                  Enter the details from your courier merchant account. They are stored only on this phone.
+                </p>
+
+                <!-- Courier Cards -->
+                <div class="space-y-2 pt-1">
+                  <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">Steadfast</p>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[8.5px] font-semibold">Not configured</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-blue-50 text-[#0a4d96] text-[10px] font-bold">Set up</span>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">Pathao</p>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[8.5px] font-semibold">Not configured</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-blue-50 text-[#0a4d96] text-[10px] font-bold">Set up</span>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">Carrybee</p>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[8.5px] font-semibold">Not configured</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-blue-50 text-[#0a4d96] text-[10px] font-bold">Set up</span>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">RedX</p>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[8.5px] font-semibold">Not configured</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-blue-50 text-[#0a4d96] text-[10px] font-bold">Set up</span>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">Other courier</p>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[8.5px] font-semibold">Not configured</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-blue-50 text-[#0a4d96] text-[10px] font-bold">Set up</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Nav -->
+              <div class="bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-6 text-center text-[8px] font-medium text-slate-500">
+                <div><div class="text-xs">🏠</div>Home</div>
+                <div><div class="text-xs">📦</div>Stock</div>
+                <div><div class="text-xs">📒</div>Ledger</div>
+                <div><div class="text-xs">🧾</div>Invoice</div>
+                <div><div class="text-xs">👥</div>Users</div>
+                <div class="text-[#0a4d96] font-bold border-t-2 border-[#0a4d96] -mt-1.5 pt-1"><div class="text-xs">⚙️</div>Settings</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Segment 4: Subscription & Plans (2-column showcase) -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 flex justify-center stage-3d order-2 lg:order-1">
+          <div class="phone-spotlight phone-frame w-full max-w-[310px] rounded-[2.4rem] bg-slate-900 p-2.5 border-[3px] border-slate-700/80">
+            <div class="font-inter rounded-[1.85rem] bg-[#f4f7fb] text-slate-900 overflow-hidden flex flex-col h-[540px]">
+              <div class="bg-[#0a4d96] px-3.5 pt-3 pb-2.5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-md bg-white flex items-center justify-center">
+                    <span class="text-[#0a4d96] font-extrabold text-xs">S</span>
+                  </div>
+                  <span class="text-[11px] font-bold tracking-tight truncate max-w-[120px]">Tonus butterfly tread</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#0b315b] text-[9px] font-bold">TRIAL</span>
+              </div>
+
+              <div class="p-3.5 flex-1 overflow-y-auto no-scrollbar space-y-3 text-[10px]">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-bold text-[#0b315b]">⭐ Subscription</p>
+                  <span class="w-6 h-6 rounded-full bg-blue-50 text-[#0a4d96] flex items-center justify-center text-xs font-bold">‹</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm space-y-1">
+                  <p class="text-[9px] text-slate-500">Current plan</p>
+                  <p class="text-xs font-bold text-[#0b315b]">Free Trial</p>
+                  <div class="flex justify-between text-[9px] pt-1">
+                    <span class="text-slate-500">Status</span>
+                    <span class="font-bold text-emerald-600">Free trial</span>
+                  </div>
+                  <div class="flex justify-between text-[9px]">
+                    <span class="text-slate-500">Trial day</span>
+                    <span class="font-bold text-slate-800">18 / 14</span>
+                  </div>
+                </div>
+
+                <p class="text-xs font-bold text-[#0b315b]">Choose a plan</p>
+
+                <div class="space-y-2">
+                  <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">1 Month</p>
+                      <p class="text-[9.5px] text-slate-500">৳199 · 30 days</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-amber-400 text-[#0b315b] text-[10px] font-bold">Choose</span>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">3 Months</p>
+                      <p class="text-[9.5px] text-slate-500">৳499 · 90 days</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-amber-400 text-[#0b315b] text-[10px] font-bold">Choose</span>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">1 Year</p>
+                      <p class="text-[9.5px] text-slate-500">৳1,899 · 365 days</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-amber-400 text-[#0b315b] text-[10px] font-bold">Choose</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1 text-[9px] font-semibold">
+                  <div class="bg-blue-50 text-[#0a4d96] rounded-lg py-1.5 text-center">↻ Check status</div>
+                  <div class="bg-blue-50 text-[#0a4d96] rounded-lg py-1.5 text-center">🧾 History</div>
+                </div>
+              </div>
+
+              <div class="bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-6 text-center text-[8px] font-medium text-slate-500">
+                <div><div class="text-xs">🏠</div>Home</div>
+                <div><div class="text-xs">📦</div>Stock</div>
+                <div><div class="text-xs">📒</div>Ledger</div>
+                <div><div class="text-xs">🧾</div>Invoice</div>
+                <div><div class="text-xs">👥</div>Users</div>
+                <div class="text-[#0a4d96] font-bold border-t-2 border-[#0a4d96] -mt-1.5 pt-1"><div class="text-xs">⚙️</div>Settings</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5 text-center lg:text-left order-1 lg:order-2">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+            ⭐ সাবস্ক্রিপশন ও প্ল্যান
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0b315b] leading-snug">
+            সাশ্রয়ী ও নমনীয় প্ল্যানে ব্যবসা চালিয়ে যান
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            <strong>Free Trial</strong> দিয়ে শুরু করুন এবং প্রয়োজন অনুযায়ী <strong>১ মাস (৳১৯৯), ৩ মাস (৳৪৯৯)</strong> অথবা <strong>১ বছরের (৳১,৮৯৯)</strong> প্ল্যান বেছে নিন। রিনিউ করলে বর্তমান মেয়াদের সাথেই নতুন মেয়াদ যুক্ত হয়।
+          </p>
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-2">
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">Free Trial</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">1 Month · ৳199</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">3 Months · ৳499</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-bold text-[#0b315b]">1 Year · ৳1,899</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Step-by-Step Installation Guide -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 bg-white/70 border-t border-slate-200/70">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-3">
+            সহজ ইনস্টলেশন
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0b315b] mb-3">
+            মাত্র ৪টি ধাপে ইনস্টল করুন
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            অ্যাপটি ডাউনলোড ও চালু করতে নিচের সহজ ধাপগুলো অনুসরণ করুন।
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-[#0a4d96] text-white font-bold text-lg flex items-center justify-center mb-4">১</div>
+            <h3 class="text-lg font-bold text-[#0b315b] mb-2">ডাউনলোড বাটনে ক্লিক করুন</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              উপরের ডাউনলোড বাটনে ট্যাপ করে <code class="bg-slate-100 text-[#0a4d96] px-1 rounded text-xs font-semibold">shombol.apk</code> ফাইলটি নামিয়ে নিন।
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-[#0d9488] text-white font-bold text-lg flex items-center justify-center mb-4">২</div>
+            <h3 class="text-lg font-bold text-[#0b315b] mb-2">"Download anyway" ট্যাপ করুন</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ব্রাউজারে সতর্কতা বার্তা দেখালে নিশ্চিন্তে <strong>Download anyway</strong> সিলেক্ট করুন।
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-amber-500 text-white font-bold text-lg flex items-center justify-center mb-4">৩</div>
+            <h3 class="text-lg font-bold text-[#0b315b] mb-2">অনুমতি চালু করুন</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ফাইলটি ওপেন করে প্রয়োজনে <strong>Install unknown apps</strong> অপশনটি চালু করে দিন।
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-violet-600 text-white font-bold text-lg flex items-center justify-center mb-4">৪</div>
+            <h3 class="text-lg font-bold text-[#0b315b] mb-2">ব্যবহার শুরু করুন</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>Install</strong> বাটনে চাপ দিয়ে ইনস্টলেশন শেষ করুন এবং অ্যাপটি ওপেন করুন।
+            </p>
+          </div>
+        </div>
+
+        <!-- Single Soft Green Security Note -->
+        <div class="mt-8 rounded-2xl bg-emerald-50/90 border border-emerald-200 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-white text-emerald-600 flex items-center justify-center shrink-0 shadow-sm border border-emerald-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
           <div>
-            <span class="segment-tag tag-blue">হিসাব ও লেজার</span>
-            <h3>আয়, ব্যয় ও নিট লাভের স্পষ্ট সামারি</h3>
-            <p>দৈনিক, সাপ্তাহিক, মাসিক বা বাৎসরিক ভিত্তিতে সেলস, স্টক-ইন খরচ, ক্যাশ ব্যালেন্স ও কাস্টমার ডিউ এক নজরে দেখুন।</p>
-            <ul class="segment-points">
-              <li>• আলাদা বিজনেস ও পার্সোনাল খরচ ট্র্যাকিং</li>
-              <li>• টার্গেট প্রফিট ও স্টক ক্যাপিটালের হিসাব</li>
-              <li>• দ্রুত আয় ও খরচ এন্ট্রি যুক্ত করার সুবিধা</li>
-            </ul>
+            <h4 class="font-bold text-[#0b315b] text-base mb-0.5">নিরাপত্তা নোট</h4>
+            <p class="text-sm sm:text-[0.95rem] text-emerald-950/85 leading-relaxed">
+              এটি শম্বল (Shombol) অ্যাপের সরাসরি অফিসিয়াল ও ডিজিটালি সাইন করা (Signed) APK ফাইল। প্লে স্টোরের বাইরে থেকে ইনস্টল করার কারণে অ্যান্ড্রয়েড ফোন সাধারণভাবে সতর্কতা দেখিয়ে থাকে—এটি সম্পূর্ণ নিরাপদ।
+            </p>
           </div>
-          <div class="segment-media">
-            <img src="image_generation_content/6532518294076630173" alt="শম্বল অ্যাপের লেজার, ড্যাশবোর্ড ও ইনভয়েস থ্রিডি ভিউ" />
-          </div>
-        </article>
-
-        <!-- Segment 2: Courier Integration -->
-        <article class="segment-card">
-          <div>
-            <span class="segment-tag tag-amber">কুরিয়ার সেটিংস</span>
-            <h3>Steadfast, Pathao, Carrybee ও RedX সাপোর্ট</h3>
-            <p>আপনার মার্চেন্ট অ্যাকাউন্টের কুরিয়ার সেটিংস সহজেই কনফিগার করুন এবং পার্সেল ম্যানেজমেন্ট আরও দ্রুত করুন।</p>
-            <ul class="segment-points">
-              <li>• একাধিক জনপ্রিয় কুরিয়ারের সেটআপ অপশন</li>
-              <li>• কনফিগারেশন স্ট্যাটাস এক জায়গায় দেখা</li>
-              <li>• ফোনে নিরাপদভাবে তথ্য সংরক্ষণ</li>
-            </ul>
-          </div>
-          <div class="segment-media">
-            <img src="image_generation_content/12268637986261117256" alt="শম্বল অ্যাপের কুরিয়ার ইন্টিগ্রেশন থ্রিডি প্রিভিউ" />
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Installation Guide -->
-  <section id="install" style="padding-top: 0;">
-    <div class="container">
-      <div class="section-header">
-        <h2>কীভাবে ইনস্টল করবেন?</h2>
-        <p>মাত্র ৪টি সহজ ধাপে আপনার অ্যান্ড্রয়েড ফোনে শম্বল অ্যাপ ইনস্টল সম্পন্ন করুন।</p>
-      </div>
-
-      <div class="guide-grid">
-        <div class="step-card">
-          <div class="step-num">১</div>
-          <h3>APK ডাউনলোড করুন</h3>
-          <p>উপরের ডাউনলোড বাটনে ক্লিক করে <code>shombol.apk</code> ফাইলটি নামান।</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">২</div>
-          <h3>সতর্কতা এড়িয়ে এগিয়ে যান</h3>
-          <p>ব্রাউজার সতর্কতা দেখালে <strong>Download anyway</strong>-তে ট্যাপ করুন।</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">৩</div>
-          <h3>অনুমতি দিন</h3>
-          <p>প্রয়োজনে <strong>Install unknown apps</strong> চালু করে অনুমতি দিন।</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">৪</div>
-          <h3>ইনস্টল ও লগইন</h3>
-          <p>ফাইলটি ওপেন করে <strong>Install</strong> চাপুন এবং আপনার অ্যাকাউন্টে লগইন করুন।</p>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="note-box">
-        <strong>নিরাপত্তা নোট:</strong> এটি শম্বল অ্যাপের সরাসরি অফিসিয়াল রিলিজ (v1.0.0)। প্লে স্টোরের বাইরে থেকে ইনস্টল করার কারণে অ্যান্ড্রয়েড ডিভাইস সাধারণভাবে এই সতর্কতা দেখিয়ে থাকে।
-      </div>
-    </div>
-  </section>
+  <!-- 6. Minimal Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-10 px-4 sm:px-6 text-center">
+    <div class="max-w-5xl mx-auto flex flex-col items-center gap-3">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 112" class="h-12 w-auto" role="img" aria-label="SHOMBOL Logo">
+        <g fill="none" stroke="#0a4d96" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M132 16 H115 C99 16 90 26 90 38 C90 48 98 56 110 56" />
+          <path d="M119 28 H112 C106 28 102 32 102 38 C102 43 106 47 112 47 H118" />
+          <path d="M92 75 L149 18" />
+          <path d="M92 75 H126 C144 75 156 63 156 47 C156 35 147 28 135 28" />
+          <path d="M116 63 H127 C136 63 143 57 143 49 C143 42 137 38 129 38 H124" />
+        </g>
+        <polygon points="154,13 135,16 151,32" fill="#0a4d96" />
+        <text x="130" y="103" text-anchor="middle" fill="#0b315b" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="3">
+          SHOMBOL
+        </text>
+      </svg>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="brand-link">
-        <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M68 18H84V34L66 52C75 58 78 72 70 81C62 90 45 90 22 86L46 62H36C25 62 18 53 20 42C22 30 35 22 52 24L68 18Z" stroke="#0a4d96" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M56 26L82 20L76 46" stroke="#0a4d96" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span style="font-weight:700;color:#0b315b;">SHOMBOL</span>
-      </div>
-      <div>© 2026 শম্বল (Shombol)। সর্বস্বত্ব সংরক্ষিত।</div>
+      <p class="text-sm text-slate-500 font-medium">
+        © 2026 শম্বল (Shombol)। সর্বস্বত্ব সংরক্ষিত।
+      </p>
     </div>
   </footer>
 
 </body>
 </html>
+```
