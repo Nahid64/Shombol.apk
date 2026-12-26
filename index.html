@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শম্বল (Shombol) - বিজনেস ম্যানেজমেন্ট অ্যাপ ডাউনলোড</title>
+  <meta name="description" content="আপনার ব্যবসার হিসাব, অর্ডার, ইনভয়েস, কুরিয়ার এবং স্টক ম্যানেজমেন্টের জন্য সহজ ও স্মার্ট অ্যান্ড্রয়েড অ্যাপ - শম্বল।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Hero */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 56px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(22, 163, 74, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .meta-info {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Install Guide */
+    .guide-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .guide-box ol {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .guide-box li {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .guide-box strong {
+      color: var(--text);
+    }
+
+    .note-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #f0fdf4;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #14532d;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.9rem;
+      }
+      .download-btn {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header>
+    <div class="container">
+      <div class="badge">অফিসিয়াল রিলিজ • v1.0.0</div>
+      <h1>শম্বল (Shombol)</h1>
+      <p>আপনার ব্যবসার অর্ডার, ইনভয়েস, স্টক অ্যালার্ট এবং কাস্টমার ম্যানেজমেন্ট—সবকিছু এখন একটি সহজ ও স্মার্ট অ্যান্ড্রয়েড অ্যাপে।</p>
+      
+      <a
+        href="https://github.com/Nahid64/Shombol-Apps/releases/download/V1.0.0/shombol.apk"
+        download="shombol.apk"
+        class="download-btn"
+      >
+        ⬇ ডাউনলোড করুন (APK v1.0.0)
+      </a>
+
+      <div class="meta-info">
+        ফাইল: shombol.apk • প্ল্যাটফর্ম: Android
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">অ্যাপের মূল সুবিধাসমূহ</h2>
+      <div class="features-grid">
+        <div class="card">
+          <h3>🧾 অর্ডার ও ইনভয়েস</h3>
+          <p>সহজেই কাস্টমারের অর্ডার এন্ট্রি করুন এবং দ্রুত প্রফেশনাল ইনভয়েস তৈরি করুন।</p>
+        </div>
+        <div class="card">
+          <h3>📦 স্মার্ট স্টক অ্যালার্ট</h3>
+          <p>কোনো পণ্যের স্টক কমে গেলে সাথে সাথে অ্যালার্ট ও স্টক রিপোর্ট দেখে নিন।</p>
+        </div>
+        <div class="card">
+          <h3>🚚 কুরিয়ার ট্র্যাকিং</h3>
+          <p>অর্ডারের ডেলিভারি ও কুরিয়ার সংক্রান্ত তথ্য এক জায়গায় গুছিয়ে রাখুন।</p>
+        </div>
+        <div class="card">
+          <h3>🔐 নিরাপদ লগইন</h3>
+          <p>ফোন নম্বর দিয়ে নিরাপদ লগইন ও ডিভাইস লক সুবিধার মাধ্যমে আপনার ডেটা সুরক্ষিত থাকবে।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation Guide -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <h2 class="section-title">কীভাবে ইনস্টল করবেন?</h2>
+      <div class="guide-box">
+        <ol>
+          <li>উপরের সবুজ <strong>"ডাউনলোড করুন (APK v1.0.0)"</strong> বাটনে ক্লিক করুন।</li>
+          <li>ডাউনলোড শুরু হলে যদি <em>"File might be harmful"</em> সতর্কতা দেখায়, তবে <strong>Download anyway</strong>-তে ট্যাপ করুন।</li>
+          <li>ডাউনলোড শেষ হলে <code>shombol.apk</code> ফাইলটিতে ট্যাপ করুন।</li>
+          <li>ফোনের অনুমতি চাইলে <strong>Settings &gt; Allow from this source / Install unknown apps</strong> চালু করে দিয়ে <strong>Install</strong> বাটনে চাপ দিন।</li>
+        </ol>
+        <div class="note-box">
+          <strong>নিরাপত্তা নোট:</strong> এটি শম্বল অ্যাপের সরাসরি অফিসিয়াল ও সাইন করা (Signed) APK ফাইল। প্লে স্টোরের বাইরে থেকে ইনস্টল করার কারণে অ্যান্ড্রয়েড ফোন সাধারণভাবে এই সতর্কতা দেখিয়ে থাকে।
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © 2026 শম্বল (Shombol)। সর্বস্বত্ব সংরক্ষিত।
+    </div>
+  </footer>
+
+</body>
+</html>
