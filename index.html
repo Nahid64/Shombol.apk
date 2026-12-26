@@ -10,10 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #16a34a;
-      --primary-dark: #15803d;
+      --royal: #0a4d96;
+      --navy: #0b315b;
+      --indigo: #4f46e5;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
       --bg: #f8fafc;
-      --card-bg: #ffffff;
+      --surface: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
@@ -25,51 +29,136 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Hind Siliguri', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Header / Hero */
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    /* Sticky Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .version-pill {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--royal);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--royal), var(--indigo));
       color: #ffffff;
-      padding: 56px 0 64px;
-      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(10, 77, 150, 0.25);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 64px 0 56px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(10, 77, 150, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.12), transparent 50%),
+        #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
     }
 
     .badge {
-      display: inline-block;
-      background: rgba(22, 163, 74, 0.2);
-      color: #86efac;
-      border: 1px solid rgba(134, 239, 172, 0.35);
-      padding: 4px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, rgba(10, 77, 150, 0.1), rgba(16, 185, 129, 0.12));
+      color: var(--navy);
+      border: 1px solid rgba(10, 77, 150, 0.2);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       margin-bottom: 18px;
     }
 
-    header h1 {
-      font-size: 2.4rem;
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.2;
       font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 55%, var(--indigo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
     }
 
-    header p {
-      font-size: 1.1rem;
-      color: #cbd5e1;
-      max-width: 620px;
-      margin: 0 auto 28px;
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
     }
 
     .download-btn {
@@ -77,192 +166,434 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--royal) 0%, var(--indigo) 100%);
       color: #ffffff;
       text-decoration: none;
-      padding: 14px 30px;
-      border-radius: 10px;
-      font-size: 1.15rem;
+      padding: 15px 28px;
+      border-radius: 14px;
+      font-size: 1.08rem;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
-      transition: background 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 12px 26px rgba(10, 77, 150, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
 
     .download-btn:hover {
-      background: var(--primary-dark);
       transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(79, 70, 229, 0.35);
     }
 
-    .meta-info {
-      margin-top: 14px;
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--navy);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--royal);
+      background: #f1f5f9;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
       font-size: 0.9rem;
-      color: #94a3b8;
+      color: var(--muted);
+    }
+
+    .meta-chip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* 3D Showcase Card */
+    .showcase-3d {
+      perspective: 1400px;
+    }
+
+    .phone-3d-card {
+      background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 0 28px 60px rgba(11, 49, 91, 0.16);
+      transform: rotateY(-7deg) rotateX(3deg);
+      transition: transform 0.35s ease;
+    }
+
+    .phone-3d-card:hover {
+      transform: rotateY(0deg) rotateX(0deg);
+    }
+
+    .phone-3d-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .showcase-caption {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--navy);
+      font-weight: 600;
     }
 
     /* Sections */
     section {
-      padding: 48px 0;
+      padding: 64px 0;
     }
 
-    .section-title {
+    .section-header {
       text-align: center;
-      font-size: 1.7rem;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
       font-weight: 700;
-      margin-bottom: 28px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Segment Showcases (Non-duplicated, 2-column like Courier section) */
+    .segment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .segment-card {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .segment-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-emerald { background: #d1fae5; color: #047857; }
+    .tag-amber { background: #fef3c7; color: #b45309; }
+    .tag-indigo { background: #e0e7ff; color: #4338ca; }
+
+    .segment-card h3 {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .segment-card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .segment-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.95rem;
       color: var(--text);
     }
 
-    /* Features Grid */
-    .features-grid {
+    .segment-media {
+      background: linear-gradient(145deg, #f1f5f9, #e0f2fe);
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      transform: perspective(1000px) rotateY(-4deg);
+      transition: transform 0.3s ease;
+    }
+
+    .segment-card:hover .segment-media {
+      transform: perspective(1000px) rotateY(0deg);
+    }
+
+    .segment-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Install Guide */
+    .guide-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
     }
 
-    .card {
-      background: var(--card-bg);
+    .step-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-      color: var(--primary-dark);
-    }
-
-    .card p {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    /* Install Guide */
-    .guide-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .guide-box ol {
-      padding-left: 22px;
-      color: var(--muted);
-    }
-
-    .guide-box li {
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--royal), var(--indigo));
       margin-bottom: 12px;
-      font-size: 1rem;
     }
 
-    .guide-box strong {
-      color: var(--text);
+    .step-card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
     }
 
     .note-box {
-      margin-top: 18px;
-      padding: 14px 16px;
-      background: #f0fdf4;
-      border-left: 4px solid var(--primary);
-      border-radius: 6px;
-      font-size: 0.92rem;
-      color: #14532d;
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: linear-gradient(90deg, #eff6ff, #ecfdf5);
+      border-left: 4px solid var(--royal);
+      border-radius: 12px;
+      color: var(--navy);
+      font-size: 0.95rem;
     }
 
     /* Footer */
     footer {
-      text-align: center;
-      padding: 28px 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
       background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
     }
 
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 1.9rem;
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .segment-card {
+        grid-template-columns: 1fr;
       }
+
+      .phone-3d-card,
+      .segment-media {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .version-pill {
+        display: none;
+      }
+
       .download-btn {
         width: 100%;
-        max-width: 320px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Hero Section -->
-  <header>
-    <div class="container">
-      <div class="badge">অফিসিয়াল রিলিজ • v1.0.0</div>
-      <h1>শম্বল (Shombol)</h1>
-      <p>আপনার ব্যবসার অর্ডার, ইনভয়েস, স্টক অ্যালার্ট এবং কাস্টমার ম্যানেজমেন্ট—সবকিছু এখন একটি সহজ ও স্মার্ট অ্যান্ড্রয়েড অ্যাপে।</p>
-      
-      <a
-        href="https://github.com/Nahid64/Shombol-Apps/releases/download/V1.0.0/shombol.apk"
-        download="shombol.apk"
-        class="download-btn"
-      >
-        ⬇ ডাউনলোড করুন (APK v1.0.0)
+  <!-- Navbar -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand-link" aria-label="শম্বল হোম">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M68 18H84V34L66 52C75 58 78 72 70 81C62 90 45 90 22 86L46 62H36C25 62 18 53 20 42C22 30 35 22 52 24L68 18Z" stroke="#0a4d96" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M56 26L82 20L76 46" stroke="#0a4d96" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span style="font-weight:800;font-size:1.25rem;color:#0b315b;letter-spacing:0.5px;">SHOMBOL</span>
       </a>
 
-      <div class="meta-info">
-        ফাইল: shombol.apk • প্ল্যাটফর্ম: Android
+      <div class="nav-actions">
+        <span class="version-pill">v1.0.0 • Android</span>
+        <a href="https://github.com/Nahid64/Shombol-Apps/releases/download/V1.0.0/shombol.apk" download="shombol.apk" class="nav-cta">
+          ডাউনলোড করুন
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Single 3D Dashboard Showcase) -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">✨ অফিসিয়াল রিলিজ • শম্বল (Shombol)</div>
+        <h1>ব্যবসার সব হিসাব এখন আরও স্মার্ট ও সহজ</h1>
+        <p>
+          অর্ডার, ইনভয়েস, স্টক অ্যালার্ট, লেজার এবং কুরিয়ার ম্যানেজমেন্ট—সবকিছু একসাথে। আপনার ব্যবসার জন্য তৈরি আধুনিক অ্যান্ড্রয়েড অ্যাপ।
+        </p>
+
+        <div class="cta-group">
+          <a href="https://github.com/Nahid64/Shombol-Apps/releases/download/V1.0.0/shombol.apk" download="shombol.apk" class="download-btn">
+            ⬇ ডাউনলোড করুন (APK v1.0.0)
+          </a>
+          <a href="#segments" class="secondary-btn">
+            স্ক্রিন ও ফিচার দেখুন
+          </a>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-chip">ফাইল: <strong>shombol.apk</strong></span>
+          <span class="meta-chip">প্ল্যাটফর্ম: <strong>Android</strong></span>
+          <span class="meta-chip">সাইনড অফিসিয়াল বিল্ড</span>
+        </div>
+      </div>
+
+      <div class="showcase-3d">
+        <div class="phone-3d-card">
+          <img src="image_generation_content/12268637986261117256" alt="শম্বল অ্যাপের হোম ড্যাশবোর্ড ও কুরিয়ার সেটিংস থ্রিডি ভিউ" />
+          <div class="showcase-caption">
+            <span>📱 হোম ড্যাশবোর্ড ও কুরিয়ার ভিউ</span>
+            <span>3D Preview</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Features Section -->
-  <section>
+  <!-- Segment-by-Segment Showcase (No Duplicates) -->
+  <section id="segments">
     <div class="container">
-      <h2 class="section-title">অ্যাপের মূল সুবিধাসমূহ</h2>
-      <div class="features-grid">
-        <div class="card">
-          <h3>🧾 অর্ডার ও ইনভয়েস</h3>
-          <p>সহজেই কাস্টমারের অর্ডার এন্ট্রি করুন এবং দ্রুত প্রফেশনাল ইনভয়েস তৈরি করুন।</p>
-        </div>
-        <div class="card">
-          <h3>📦 স্মার্ট স্টক অ্যালার্ট</h3>
-          <p>কোনো পণ্যের স্টক কমে গেলে সাথে সাথে অ্যালার্ট ও স্টক রিপোর্ট দেখে নিন।</p>
-        </div>
-        <div class="card">
-          <h3>🚚 কুরিয়ার ট্র্যাকিং</h3>
-          <p>অর্ডারের ডেলিভারি ও কুরিয়ার সংক্রান্ত তথ্য এক জায়গায় গুছিয়ে রাখুন।</p>
-        </div>
-        <div class="card">
-          <h3>🔐 নিরাপদ লগইন</h3>
-          <p>ফোন নম্বর দিয়ে নিরাপদ লগইন ও ডিভাইস লক সুবিধার মাধ্যমে আপনার ডেটা সুরক্ষিত থাকবে।</p>
-        </div>
+      <div class="section-header">
+        <h2>ক্যাটাগরি অনুযায়ী অ্যাপের মূল সেগমেন্ট</h2>
+        <p>প্রতিটি কাজের জন্য আলাদা ও গোছানো স্ক্রিন—যাতে প্রতিদিনের হিসাব ও ডেলিভারি থাকে হাতের মুঠোয়।</p>
+      </div>
+
+      <div class="segment-list">
+        <!-- Segment 1: Ledger & Summary -->
+        <article class="segment-card">
+          <div>
+            <span class="segment-tag tag-blue">হিসাব ও লেজার</span>
+            <h3>আয়, ব্যয় ও নিট লাভের স্পষ্ট সামারি</h3>
+            <p>দৈনিক, সাপ্তাহিক, মাসিক বা বাৎসরিক ভিত্তিতে সেলস, স্টক-ইন খরচ, ক্যাশ ব্যালেন্স ও কাস্টমার ডিউ এক নজরে দেখুন।</p>
+            <ul class="segment-points">
+              <li>• আলাদা বিজনেস ও পার্সোনাল খরচ ট্র্যাকিং</li>
+              <li>• টার্গেট প্রফিট ও স্টক ক্যাপিটালের হিসাব</li>
+              <li>• দ্রুত আয় ও খরচ এন্ট্রি যুক্ত করার সুবিধা</li>
+            </ul>
+          </div>
+          <div class="segment-media">
+            <img src="image_generation_content/6532518294076630173" alt="শম্বল অ্যাপের লেজার, ড্যাশবোর্ড ও ইনভয়েস থ্রিডি ভিউ" />
+          </div>
+        </article>
+
+        <!-- Segment 2: Courier Integration -->
+        <article class="segment-card">
+          <div>
+            <span class="segment-tag tag-amber">কুরিয়ার সেটিংস</span>
+            <h3>Steadfast, Pathao, Carrybee ও RedX সাপোর্ট</h3>
+            <p>আপনার মার্চেন্ট অ্যাকাউন্টের কুরিয়ার সেটিংস সহজেই কনফিগার করুন এবং পার্সেল ম্যানেজমেন্ট আরও দ্রুত করুন।</p>
+            <ul class="segment-points">
+              <li>• একাধিক জনপ্রিয় কুরিয়ারের সেটআপ অপশন</li>
+              <li>• কনফিগারেশন স্ট্যাটাস এক জায়গায় দেখা</li>
+              <li>• ফোনে নিরাপদভাবে তথ্য সংরক্ষণ</li>
+            </ul>
+          </div>
+          <div class="segment-media">
+            <img src="image_generation_content/12268637986261117256" alt="শম্বল অ্যাপের কুরিয়ার ইন্টিগ্রেশন থ্রিডি প্রিভিউ" />
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- Installation Guide -->
-  <section style="padding-top: 0;">
+  <section id="install" style="padding-top: 0;">
     <div class="container">
-      <h2 class="section-title">কীভাবে ইনস্টল করবেন?</h2>
-      <div class="guide-box">
-        <ol>
-          <li>উপরের সবুজ <strong>"ডাউনলোড করুন (APK v1.0.0)"</strong> বাটনে ক্লিক করুন।</li>
-          <li>ডাউনলোড শুরু হলে যদি <em>"File might be harmful"</em> সতর্কতা দেখায়, তবে <strong>Download anyway</strong>-তে ট্যাপ করুন।</li>
-          <li>ডাউনলোড শেষ হলে <code>shombol.apk</code> ফাইলটিতে ট্যাপ করুন।</li>
-          <li>ফোনের অনুমতি চাইলে <strong>Settings &gt; Allow from this source / Install unknown apps</strong> চালু করে দিয়ে <strong>Install</strong> বাটনে চাপ দিন।</li>
-        </ol>
-        <div class="note-box">
-          <strong>নিরাপত্তা নোট:</strong> এটি শম্বল অ্যাপের সরাসরি অফিসিয়াল ও সাইন করা (Signed) APK ফাইল। প্লে স্টোরের বাইরে থেকে ইনস্টল করার কারণে অ্যান্ড্রয়েড ফোন সাধারণভাবে এই সতর্কতা দেখিয়ে থাকে।
+      <div class="section-header">
+        <h2>কীভাবে ইনস্টল করবেন?</h2>
+        <p>মাত্র ৪টি সহজ ধাপে আপনার অ্যান্ড্রয়েড ফোনে শম্বল অ্যাপ ইনস্টল সম্পন্ন করুন।</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="step-card">
+          <div class="step-num">১</div>
+          <h3>APK ডাউনলোড করুন</h3>
+          <p>উপরের ডাউনলোড বাটনে ক্লিক করে <code>shombol.apk</code> ফাইলটি নামান।</p>
         </div>
+        <div class="step-card">
+          <div class="step-num">২</div>
+          <h3>সতর্কতা এড়িয়ে এগিয়ে যান</h3>
+          <p>ব্রাউজার সতর্কতা দেখালে <strong>Download anyway</strong>-তে ট্যাপ করুন।</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">৩</div>
+          <h3>অনুমতি দিন</h3>
+          <p>প্রয়োজনে <strong>Install unknown apps</strong> চালু করে অনুমতি দিন।</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">৪</div>
+          <h3>ইনস্টল ও লগইন</h3>
+          <p>ফাইলটি ওপেন করে <strong>Install</strong> চাপুন এবং আপনার অ্যাকাউন্টে লগইন করুন।</p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>নিরাপত্তা নোট:</strong> এটি শম্বল অ্যাপের সরাসরি অফিসিয়াল রিলিজ (v1.0.0)। প্লে স্টোরের বাইরে থেকে ইনস্টল করার কারণে অ্যান্ড্রয়েড ডিভাইস সাধারণভাবে এই সতর্কতা দেখিয়ে থাকে।
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <div class="container">
-      © 2026 শম্বল (Shombol)। সর্বস্বত্ব সংরক্ষিত।
+    <div class="container footer-inner">
+      <div class="brand-link">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M68 18H84V34L66 52C75 58 78 72 70 81C62 90 45 90 22 86L46 62H36C25 62 18 53 20 42C22 30 35 22 52 24L68 18Z" stroke="#0a4d96" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M56 26L82 20L76 46" stroke="#0a4d96" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span style="font-weight:700;color:#0b315b;">SHOMBOL</span>
+      </div>
+      <div>© 2026 শম্বল (Shombol)। সর্বস্বত্ব সংরক্ষিত।</div>
     </div>
   </footer>
 
